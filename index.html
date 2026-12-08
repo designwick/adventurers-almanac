@@ -1826,7 +1826,7 @@ const TOA_NOTABLES=[
  {n:'Captain Bertram Holloway',asset:'assets/toa/captain-bertram-holloway.jpg',pos:'50% 23%'},
  {n:'Auntie Boma',asset:'assets/toa/auntie-boma.jpg',pos:'50% 22%'},
  {n:'Professor Jeb',asset:'assets/toa/professor-jeb.jpg',pos:'50% 21%'},
- {n:'Nala Bako',sub:'Merchant and outfitter'},
+ {n:'Nala Bako',asset:'assets/toa/nala-bako.jpg',pos:'43% 18%',sub:'Merchant and outfitter'},
  {n:"Kesharo N'goma",asset:'assets/toa/kesharo-ngoma.jpg',pos:'50% 16%',sub:'Temple contact'},
  {n:'Trades in Good Fortune',asset:'assets/toa/trades-in-good-fortune.jpg',pos:'55% 20%',sub:'Missing Tabaxi guide'},
  {n:'Marlowe Emberthorn',asset:'assets/toa/marlowe-emberthorn.jpg',pos:'46% 25%',sub:'Expedition patron'},
@@ -2320,7 +2320,12 @@ const TOA_EPISODE_DETAILS={
     `Assassins erupt from the crowd during the bout. A fireball tears through Zalira's box, killing her panther and raptor and wounding her guards. A spear drops Zalira herself, but Sha'Wayne's healing magic brings her back before the attack can finish its work.`,
     `A raptor escapes into the chaos. Bluey shoots it before it can reach the crowd, stealing Holloway's kill and earning the pit fighter's immediate displeasure. All but one assassin dies; the last escapes into the night badly wounded and carrying one of Bluey's arrows in a place no one would willingly choose.`,
     `Father Nalu identifies the attackers as Jungle Spears from the markings on their bodies. As Zalira's people hurry her to safety, the Queen of Beasts studies the faces of those who saved her—especially Nine's.`
-   ]}
+   ],image:{
+    src:`assets/toa/episode-3-arena-battle-map.png`,
+    alt:`Overhead battle map of the Grand Arena, showing the fighting pit, tiers of seating and royal box`,
+    caption:`Battle map of the Grand Arena, Port Nyanzaru.`,
+    width:1254,height:1254,before:true,fullSize:true
+   }}
   ]
  },
  'Episode 4':{
@@ -2354,13 +2359,26 @@ const TOA_EPISODE_DETAILS={
    {title:`Resupplying in Port Nyanzaru`,paragraphs:[
     `The party returns to Nala Bako's shop to prepare for the next expedition. Healing potions are unavailable. When Sha'Wayne asks where else they might buy supplies, Nala launches into an extended warning about the supposedly untrustworthy Harrow Supplies—a warning the party suspects may have as much to do with competition as quality.`,
     `They sell one of their three canoes to Nala for 25 gold and keep the other two. The session ends before the group commits to the rest of its shopping list, so no additional supply purchases are recorded.`
-   ]}
+   ],image:{
+    src:`assets/toa/nala-bako.jpg`,
+    alt:`Nala Bako standing behind the counter of her outfitting shop`,
+    caption:`Nala Bako, merchant and outfitter.`,
+    width:1122,height:1402,kind:`portrait`
+   }}
   ]
  }
 };
 const episodeDetails=s=>s.c==='theseus'?THESEUS_EPISODE_DETAILS[s.ep]:s.c==='toa'?TOA_EPISODE_DETAILS[s.ep]:null;
 const episodeId=s=>`${s.c}-${s.ep.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')}`;
-function episodeArt(image){if(!image)return'';return `<figure class="episode-art${image.kind?' '+esc(image.kind):''}"><img src="${esc(image.src)}" alt="${esc(image.alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"><figcaption>${esc(image.caption)}</figcaption></figure>`}
+function episodeArt(image){
+ if(!image)return '';
+ const src=esc(image.src);
+ const fullSizeLink=image.fullSize?` <a href="${src}" target="_blank" rel="noopener">Open full-size map (new tab)</a>`:'';
+ return `<figure class="episode-art${image.kind?' '+esc(image.kind):''}">
+  <img src="${src}" alt="${esc(image.alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">
+  <figcaption>${esc(image.caption)}${fullSizeLink}</figcaption>
+ </figure>`;
+}
 function episodeGallery(images){
  if(!images?.length)return '';
  if(images.length===1&&images[0].kind==='portrait')return episodeArt(images[0]);
@@ -2596,7 +2614,7 @@ function prepareMotion(root){
 /* ---------- routing ---------- */
 const CH=[['table','The Table',campaigns,'D&D'],['sessions','Sessions',sessions,'D&D'],...['shatterbane','theseus','toa','cos'].map(k=>[k,CAMPS[k].name,()=>campaign(k),'Campaigns']),...P.map(p=>[PID[p],p,()=>person(p),'Players']),['chat','The Group Chat',party,'Between Sessions'],['hall','Hall of Fame',hall,'Between Sessions']];
 const main=document.getElementById('main');
-main.innerHTML=CH.map(([id,,fn])=>`<section class="chapter" id="ch-${id}" aria-label="${id}">${fn()}</section>`).join('')+`<footer class="colophon"><p><b>How this was made:</b> Drawn from the group’s session records, campaign notes, calendars and chat archive.</p><p class="version">Version 1.7.2 · Last updated December 7, 2026</p></footer>`;
+main.innerHTML=CH.map(([id,,fn])=>`<section class="chapter" id="ch-${id}" aria-label="${id}">${fn()}</section>`).join('')+`<footer class="colophon"><p><b>How this was made:</b> Drawn from the group’s session records, campaign notes, calendars and chat archive.</p><p class="version">Version 1.7.3 · Last updated December 7, 2026</p></footer>`;
 bindSessions(document.getElementById('ch-sessions'));
 bindEpisodeDossiers(document.getElementById('ch-theseus'));
 bindToaDossierDrawer(document.getElementById('ch-toa'));
