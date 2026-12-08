@@ -69,6 +69,7 @@ article.blk[id^="camp-"]+article.blk[id^="camp-"]{margin-top:72px;padding-top:44
 .cl-b{border-left:3px solid;padding:4px 10px;background:var(--block);font-size:17px;line-height:1.35;width:fit-content;max-width:100%}
 .cl-div{text-align:center;font-family:var(--f-sc);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:10px 0 4px;display:flex;align-items:center;gap:10px}.cl-div::before,.cl-div::after{content:"";flex:1;border-top:1px solid var(--rule)}
 .colophon{margin:64px auto 0;max-width:72ch;text-align:center;font-family:var(--f-ui);font-size:13px;line-height:1.5;color:var(--ink-3);border-top:1px solid var(--rule);padding-top:14px}.colophon p{margin:0}.colophon .version{margin-top:5px;font-family:var(--f-sc);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.colophon p:first-child{text-wrap:balance}
 .grid{display:grid;gap:20px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
@@ -223,15 +224,13 @@ details summary{cursor:pointer;font-family:var(--f-sc);letter-spacing:.05em;colo
 .ep-top{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;font-family:var(--f-sc);font-size:13px;letter-spacing:.05em;color:#fff}
 .ep-body{padding:10px 12px;font-size:16px;line-height:1.4}
 .ep-body p{margin:0}
-.theseus-strip{align-items:start}.ep-selectable{transition:border-color .18s ease,box-shadow .18s ease}.ep-selectable.is-open{grid-column:1/-1;border-color:var(--episode-color,var(--c-theseus));box-shadow:0 12px 28px rgba(42,31,23,.13)}
+.theseus-strip{align-items:start}
 .ep-select{appearance:none;display:block;width:100%;border:0;padding:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}.ep-select:focus-visible{outline:3px solid rgba(42,120,214,.38);outline-offset:-3px}.ep-select:hover .ep-summary{background:#f8f1df}
-.ep-thumbnail{display:block;width:100%;height:136px;object-fit:cover;object-position:50% 35%}
-.ep-selectable.is-open .ep-thumbnail{display:none}
 .ep-head{display:flex;min-height:86px;flex-direction:column;padding:9px 12px 10px;background:var(--episode-color,var(--c-theseus));color:#fff;text-align:left}.ep-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px}.ep-number,.ep-date{font:12px var(--f-sc);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}.ep-title{display:block;font:600 17px/1.16 var(--f-display);letter-spacing:.015em;text-align:left;white-space:normal}.ep-summary{display:block;padding:12px 14px 11px;transition:background .18s ease}.ep-summary-copy{display:block;line-height:1.42}.ep-more{display:block;margin-top:9px;font:700 11px var(--f-sc);letter-spacing:.08em;text-transform:uppercase;color:var(--episode-color,var(--c-theseus))}
 .toa-strip{align-items:stretch}.toa-drawer-card{height:310px}.toa-drawer-card .ep-select{display:flex;height:100%;flex-direction:column}.toa-drawer-card .ep-summary{display:flex;min-height:0;flex:1;flex-direction:column}.toa-drawer-card .ep-more{margin-top:auto;padding-top:10px}
-.ep-detail[hidden]{display:none}.ep-detail{border-top:2px solid var(--gold);padding:26px clamp(16px,4vw,38px) 32px;background:#fffdf7;animation:chapter-enter .28s ease}.episode-detail-inner{max-width:78ch;margin:0 auto}.episode-detail-inner>h3{margin:2px 0 8px;color:var(--crimson);font-size:clamp(25px,4vw,34px)}.episode-dek{margin:0 0 24px;font-size:19px;line-height:1.48;color:var(--ink-2)}.episode-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0;font:14px var(--f-ui);color:var(--ink-2)}.episode-facts b{color:var(--ink)}.episode-beat{margin-top:28px}.episode-beat h4{margin:0 0 8px;font:600 23px/1.2 var(--f-display);color:var(--crimson)}.episode-beat p{margin:0 0 12px;line-height:1.58}.episode-art{margin:18px 0 24px;border:1px solid var(--rule);background:var(--block);box-shadow:0 8px 20px rgba(42,31,23,.12)}.episode-art img{display:block;width:100%;height:auto}.episode-art.portrait{max-width:440px;margin-left:auto;margin-right:auto}.episode-art figcaption{padding:7px 10px;font:12px var(--f-ui);color:var(--ink-3);text-align:center}.episode-close{display:block;margin:30px auto 0;border:1px solid var(--episode-color,var(--c-theseus));border-radius:2px;background:transparent;color:var(--episode-color,var(--c-theseus));padding:8px 14px;font:700 12px var(--f-sc);letter-spacing:.07em;text-transform:uppercase;cursor:pointer}.episode-close:hover{background:var(--episode-color,var(--c-theseus));color:#fff}.episode-close:focus-visible{outline:3px solid rgba(42,120,214,.35);outline-offset:2px}
+.episode-detail-inner{max-width:68ch;margin:0 auto}.episode-dek{margin:0 0 24px;font-size:19px;line-height:1.48;color:var(--ink-2)}.episode-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0;font:14px var(--f-ui);color:var(--ink-2)}.episode-facts b{color:var(--ink)}.episode-beat{margin-top:28px}.episode-beat h4{margin:0 0 8px;font:600 23px/1.2 var(--f-display);color:var(--crimson)}.episode-beat p{margin:0 0 12px;line-height:1.58}.episode-art{margin:18px 0 24px;border:1px solid var(--rule);background:var(--block);box-shadow:0 8px 20px rgba(42,31,23,.12)}.episode-art img{display:block;width:100%;height:auto}.episode-art.portrait{max-width:440px;margin-left:auto;margin-right:auto}.episode-art figcaption{padding:7px 10px;font:12px var(--f-ui);color:var(--ink-3);text-align:center}.episode-close{display:block;margin:30px auto 0;border:1px solid var(--episode-color);border-radius:2px;background:transparent;color:var(--episode-color);padding:8px 14px;font:700 12px var(--f-sc);letter-spacing:.07em;text-transform:uppercase;cursor:pointer}.episode-close:hover{background:var(--episode-color);color:#fff}.episode-close:focus-visible{outline:3px solid rgba(42,120,214,.35);outline-offset:2px}
 .episode-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 24px}.episode-gallery .episode-art{margin:0}.episode-gallery .episode-art img{height:260px;object-fit:cover}.episode-gallery .episode-art.portrait{max-width:none}.episode-gallery .episode-art.contain img{object-fit:contain;background:#20231d}.ep-static .ep-summary{flex:1}
-@media (max-width:640px){.episode-dek{font-size:17px}.ep-detail{padding-left:14px;padding-right:14px}.episode-gallery{grid-template-columns:1fr}.episode-gallery .episode-art img{height:auto}.ep-date{white-space:normal;text-align:right}}
+@media (max-width:640px){.episode-dek{font-size:17px}.episode-gallery{grid-template-columns:1fr}.episode-gallery .episode-art img{height:auto}.ep-date{white-space:normal;text-align:right}}
 .toa-map{margin-top:36px}
 .toa-map .episode-art{margin-bottom:0}
 .season{margin-top:18px}
@@ -280,12 +279,12 @@ body.gate-locked .scribe-trigger{display:none}
 .scribe-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.scribe-field.full{grid-column:1/-1}.scribe-form textarea{min-height:132px;resize:vertical;line-height:1.45}.scribe-form .scribe-button{justify-self:start}.scribe-status{align-self:center;margin:0;font:14px var(--f-ui);color:var(--ink-2)}
 .scribe-image-help{margin:6px 0 0;color:var(--ink-3);font-size:13px;line-height:1.35}.scribe-image-preview,.draft-images{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:9px}.scribe-image-preview:empty{display:none}.scribe-image-preview figure,.draft-images figure{min-width:0;margin:0}.scribe-image-preview img,.draft-images img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--rule);border-radius:2px;background:var(--block)}.scribe-image-preview figcaption,.draft-images figcaption{overflow:hidden;margin-top:3px;color:var(--ink-3);font:11px/1.25 var(--f-ui);text-overflow:ellipsis;white-space:nowrap}.draft-image-count{display:inline-flex;align-items:center;gap:5px;color:var(--ink-3);font:12px var(--f-ui)}
 .drafts{margin-top:28px;padding-top:20px;border-top:2px solid var(--gold)}.drafts-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.drafts h3{margin:0;color:var(--crimson);font-size:20px}.draft-empty{color:var(--ink-3);font-style:italic}.draft-list{display:grid;gap:12px;margin-top:12px}.draft-note{border:1px solid var(--rule);border-radius:3px;background:#fffdf7;padding:13px 14px}.draft-meta{display:flex;flex-wrap:wrap;gap:5px 10px;font:12px var(--f-sc);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}.draft-note p{margin:7px 0 10px;white-space:pre-wrap;font-size:16px;line-height:1.38}.draft-actions{display:flex;flex-wrap:wrap;gap:7px}.note-action{border:1px solid var(--rule);border-radius:2px;background:var(--page);color:var(--ink-2);padding:5px 9px;font:700 12px var(--f-ui);cursor:pointer}.note-action:hover{border-color:var(--gold);color:var(--crimson)}.note-action.danger:hover{border-color:var(--crimson)}.share-all-wrap{margin-top:18px;padding-top:18px;border-top:1px solid var(--rule)}.share-all-notes{width:100%;min-height:44px}
-/* Tomb of Annihilation dossier drawer: a left-side prototype */
-.toa-dossier-scrim{position:fixed;z-index:145;inset:0;display:flex;justify-content:flex-start;background:rgba(31,22,17,.58);backdrop-filter:blur(3px);opacity:0;transition:opacity .2s ease}.toa-dossier-scrim[hidden]{display:none}.toa-dossier-scrim.is-open{opacity:1}
-.toa-dossier-panel{width:min(720px,94vw);height:100%;overflow:auto;overscroll-behavior:contain;background:#fffdf7;border-right:2px solid var(--gold);box-shadow:24px 0 70px rgba(0,0,0,.32);transform:translateX(-36px);transition:transform .3s cubic-bezier(.22,.75,.22,1)}.toa-dossier-scrim.is-open .toa-dossier-panel{transform:none}
-.toa-dossier-bar{position:sticky;z-index:3;top:0;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px clamp(20px,5vw,38px);border-bottom:1px solid var(--rule);background:rgba(251,246,234,.96);backdrop-filter:blur(8px)}.toa-dossier-bar .eyebrow{margin:0 0 3px;color:var(--c-toa)}.toa-dossier-campaign{color:var(--crimson);font:700 clamp(32px,5vw,38px)/1.04 var(--f-display);letter-spacing:.02em}.toa-dossier-close{flex:0 0 auto;width:38px;height:38px;border:1px solid var(--rule);border-radius:50%;background:transparent;color:var(--ink-2);font:26px/1 var(--f-ui);cursor:pointer}.toa-dossier-close:hover{border-color:var(--c-toa);background:var(--block);color:var(--c-toa)}.toa-dossier-close:focus-visible{outline:3px solid rgba(31,143,83,.28);outline-offset:2px}
-.toa-dossier-content{padding:30px clamp(22px,6vw,54px) 48px}.toa-dossier-content .episode-detail-inner{max-width:68ch}.toa-dossier-content .episode-detail-inner>h3{font-size:clamp(28px,5vw,40px)}.toa-dossier-content .episode-close{border-color:var(--c-toa);color:var(--c-toa)}.toa-dossier-content .episode-close:hover{background:var(--c-toa);color:#fff}.toa-drawer-card .ep-more{color:var(--c-toa)}
-@media (max-width:620px){.gate-card{padding:32px 22px 26px}.gate-entry{grid-template-columns:1fr}.gate-button{min-height:44px}.scribe-trigger{width:48px;height:48px;justify-content:center;padding:0}.scribe-trigger>span:not(.scribe-count){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.scribe-panel{border-left:0}.scribe-form{grid-template-columns:1fr}.scribe-field.full{grid-column:auto}.toa-dossier-panel{width:100%;max-width:none;border-right:0}.toa-dossier-content{padding-left:18px;padding-right:18px}.toa-dossier-bar{padding-left:18px;padding-right:18px}.toa-dossier-campaign{font-size:27px}.toa-drawer-card{height:auto;min-height:270px}}
+/* Shared left-side episode dossier drawer */
+.dossier-scrim{position:fixed;z-index:145;inset:0;display:flex;justify-content:flex-start;background:rgba(31,22,17,.58);backdrop-filter:blur(3px);opacity:0;transition:opacity .2s ease}.dossier-scrim[hidden]{display:none}.dossier-scrim.is-open{opacity:1}
+.dossier-panel{width:min(720px,94vw);height:100%;overflow:auto;overscroll-behavior:contain;background:#fffdf7;border-right:2px solid var(--gold);box-shadow:24px 0 70px rgba(0,0,0,.32);transform:translateX(-36px);transition:transform .3s cubic-bezier(.22,.75,.22,1)}.dossier-scrim.is-open .dossier-panel{transform:none}
+.dossier-bar{position:sticky;z-index:3;top:0;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px clamp(20px,5vw,38px);border-bottom:1px solid var(--rule);background:rgba(251,246,234,.96);backdrop-filter:blur(8px)}.dossier-bar .eyebrow{margin:0 0 3px;color:var(--episode-color)}.dossier-title{margin:0;padding:0;border:0;color:var(--crimson);font:700 clamp(32px,5vw,38px)/1.04 var(--f-display);letter-spacing:.02em}.dossier-close{flex:0 0 auto;width:38px;height:38px;border:1px solid var(--rule);border-radius:50%;background:transparent;color:var(--ink-2);font:26px/1 var(--f-ui);cursor:pointer}.dossier-close:hover{border-color:var(--episode-color);background:var(--block);color:var(--episode-color)}.dossier-close:focus-visible{outline:2px solid var(--episode-color);outline-offset:2px}
+.dossier-content{padding:30px clamp(22px,6vw,54px) 48px}
+@media (max-width:620px){.gate-card{padding:32px 22px 26px}.gate-entry{grid-template-columns:1fr}.gate-button{min-height:44px}.scribe-trigger{width:48px;height:48px;justify-content:center;padding:0}.scribe-trigger>span:not(.scribe-count){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.scribe-panel{border-left:0}.scribe-form{grid-template-columns:1fr}.scribe-field.full{grid-column:auto}.dossier-panel{width:100%;max-width:none;border-right:0}.dossier-content{padding-left:18px;padding-right:18px}.dossier-bar{padding-left:18px;padding-right:18px}.dossier-title{font-size:27px}.toa-drawer-card{height:auto;min-height:270px}}
 /* restrained data motion: reveal once as each chart enters the viewport */
 @keyframes chapter-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 .chapter.chapter-enter{animation:chapter-enter .24s ease-out both}
@@ -357,13 +356,13 @@ body.gate-locked .scribe-trigger{display:none}
 <main class="wrap" id="main"></main>
 <div id="tip" role="tooltip"></div>
 
-<div class="toa-dossier-scrim" id="toaDossierScrim" hidden>
-  <aside class="toa-dossier-panel" id="toaDossierPanel" role="dialog" aria-modal="true" aria-labelledby="toaDossierTitle">
-    <div class="toa-dossier-bar">
-      <div><div class="eyebrow" id="toaDossierKicker">Season 1 · Episode</div><div class="toa-dossier-campaign" id="toaDossierTitle">Tomb of Annihilation</div></div>
-      <button class="toa-dossier-close" id="toaDossierClose" type="button" aria-label="Close episode dossier">×</button>
+<div class="dossier-scrim" id="episodeDossierScrim" hidden>
+  <aside class="dossier-panel" id="episodeDossierPanel" role="dialog" aria-modal="true" aria-labelledby="episodeDossierTitle">
+    <div class="dossier-bar">
+      <div><div class="eyebrow" id="episodeDossierKicker"></div><h2 class="dossier-title" id="episodeDossierTitle"></h2></div>
+      <button class="dossier-close" id="episodeDossierClose" type="button" aria-label="Close episode dossier">×</button>
     </div>
-    <div class="toa-dossier-content" id="toaDossierContent"></div>
+    <div class="dossier-content" id="episodeDossierContent"></div>
   </aside>
 </div>
 
@@ -2087,7 +2086,6 @@ const epCard=s=>`<article class="ep"><div class="ep-top" style="background:${CAM
 const THESEUS_EPISODE_DETAILS={
  'Episode 1':{
   dek:`Four crew members wake in yellow prison jumpsuits. Their hacker has a way out, if they can stop shocking themselves long enough to take it.`,
-  thumbnail:`assets/theseus/episode-1-steve.jpg`,
   beats:[
    {title:`Wakey, Wakey`,paragraphs:[
     `Voidman, Shifty, Jimboy, and S.T.E.V.E. wake up in the same prison cell, stripped of their gear and dressed in yellow jumpsuits. Cora Vance, better known to the crew as Cobalt, comes over the intercom with an impatient wake-up call.`,
@@ -2405,7 +2403,6 @@ const TOA_EPISODE_DETAILS={
  }
 };
 const episodeDetails=s=>s.c==='theseus'?THESEUS_EPISODE_DETAILS[s.ep]:s.c==='toa'?TOA_EPISODE_DETAILS[s.ep]:null;
-const episodeId=s=>`${s.c}-${s.ep.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')}`;
 function episodeArt(image){
  if(!image)return '';
  const src=esc(image.src);
@@ -2420,26 +2417,19 @@ function episodeGallery(images){
  if(images.length===1&&images[0].kind==='portrait')return episodeArt(images[0]);
  return `<div class="episode-gallery">${images.map(episodeArt).join('')}</div>`;
 }
-function episodeDetailBody(s,options={}){const detail=episodeDetails(s),date=s.undated||fdate(s.d);
+function episodeDetailBody(s){const detail=episodeDetails(s),date=s.undated||fdate(s.d);
  if(!detail)return'';
  const beats=(detail.beats||[]).map(beat=>{const art=episodeArt(beat.image),gallery=episodeGallery(beat.images),copy=beat.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('');return `${beat.image?.beforeSection?art:''}<section class="episode-beat"><h4>${esc(beat.title)}</h4>${beat.image?.before?art:''}${copy}${beat.image&&!beat.image.before&&!beat.image.beforeSection?art:''}${gallery}</section>`}).join('');
- const headingId=options.headingId?` id="${options.headingId}"`:'';
- const closeAttr=options.closeAttr||'data-episode-close',closeLabel=options.closeLabel||'Close episode dossier ↑';
- const heading=options.compactHeader?'':`<div class="eyebrow">${esc(s.ep)} dossier</div><h3${headingId}>${esc(detail.title||s.title)}</h3>`;
- return `<div class="episode-detail-inner">${heading}<p class="episode-dek">${esc(detail.dek)}</p><div class="episode-facts"><span><b>Played:</b> ${esc(date)}</span><span><b>Run by:</b> ${esc(s.dm)}</span></div>${beats}<button class="episode-close" type="button" ${closeAttr}>${esc(closeLabel)}</button></div>`;
+ return `<div class="episode-detail-inner"><p class="episode-dek">${esc(detail.dek)}</p><div class="episode-facts"><span><b>Played:</b> ${esc(date)}</span><span><b>Run by:</b> ${esc(s.dm)}</span></div>${beats}<button class="episode-close" type="button" data-episode-close>Close episode dossier</button></div>`;
 }
-function episodeDetail(s){return `<div class="ep-detail" id="${episodeId(s)}" hidden>${episodeDetailBody(s)}</div>`}
 function episodeHeader(s){return `<span class="ep-head"><span class="ep-meta"><span class="ep-number">${esc(s.ep)}</span><span class="ep-date">${esc(s.undated||fdate(s.d))}</span></span><span class="ep-title">${esc(s.title)}</span></span>`}
 function episodeDossierCard(s){
  const summary=s.n||s.rest||'';
- if(s.c==='toa')return `<article class="ep toa-drawer-card" data-episode="${esc(s.ep)}" style="--episode-color:${CAMPS[s.c].color}"><button class="ep-select" type="button" data-toa-dossier="${esc(s.ep)}" aria-haspopup="dialog" aria-expanded="false" aria-controls="toaDossierPanel">${episodeHeader(s)}<span class="ep-summary"><span class="ep-summary-copy">${esc(summary)}</span><span class="ep-more">Open episode dossier ←</span></span></button></article>`;
- const thumbnail=episodeDetails(s)?.thumbnail;
- return `<article class="ep ep-selectable" data-episode="${esc(s.ep)}" style="--episode-color:${CAMPS[s.c].color}">
-  <button class="ep-select" type="button" data-episode-toggle aria-expanded="false" aria-controls="${episodeId(s)}">
+ return `<article class="ep${s.c==='toa'?' toa-drawer-card':''}" style="--episode-color:${CAMPS[s.c].color}">
+  <button class="ep-select" type="button" data-dossier-campaign="${esc(s.c)}" data-dossier-episode="${esc(s.ep)}" aria-haspopup="dialog" aria-expanded="false" aria-controls="episodeDossierPanel">
    ${episodeHeader(s)}
-   ${thumbnail?`<img class="ep-thumbnail" src="${esc(thumbnail)}" alt="" loading="lazy" decoding="async">`:''}
-   <span class="ep-summary"><span class="ep-summary-copy">${esc(summary)}</span><span class="ep-more">Open episode dossier ↓</span></span>
-  </button>${episodeDetail(s)}
+   <span class="ep-summary"><span class="ep-summary-copy">${esc(summary)}</span><span class="ep-more">Open episode dossier ←</span></span>
+  </button>
  </article>`;
 }
 function theseusEpisodeStaticCard(s){const summary=s.n||s.rest||'';return `<article class="ep ep-static" style="--episode-color:${CAMPS[s.c].color}">${episodeHeader(s)}<div class="ep-summary"><span class="ep-summary-copy">${esc(summary)}</span></div></article>`}
@@ -2498,28 +2488,66 @@ function episodes(k){const eps=played.filter(s=>s.c===k&&!isSessionZero(s)).slic
  if(k!=='shatterbane')return `<h2 style="margin-top:36px">Previously on ${CAMPS[k].name}</h2>${strip(eps)}`;
  const by={};eps.forEach(s=>{const n=s.ep.startsWith('Season 1')?1:+s.ep.slice(1,s.ep.indexOf(' '));(by[n]=by[n]||[]).push(s)});
  return `<h2 style="margin-top:36px">Previously on Shatterbane</h2>${Object.keys(by).sort((a,b)=>a-b).map(n=>`<div class="season"><div class="eyebrow">Season ${n} · ${by[n].length} episodes${n==1?' in the notes':''}</div>${strip(by[n])}</div>`).join('')}`}
+const dossierScrim=document.getElementById('episodeDossierScrim');
+const dossierPanel=document.getElementById('episodeDossierPanel');
+const dossierContent=document.getElementById('episodeDossierContent');
+const dossierClose=document.getElementById('episodeDossierClose');
+const dossierKicker=document.getElementById('episodeDossierKicker');
+const dossierTitle=document.getElementById('episodeDossierTitle');
+let activeDossierToggle=null,dossierCloseTimer;
+function showEpisodeDossier(session,toggle){
+ const detail=episodeDetails(session);
+ if(!detail)return;
+ clearTimeout(dossierCloseTimer);
+ activeDossierToggle?.setAttribute('aria-expanded','false');
+ activeDossierToggle=toggle;
+ toggle.setAttribute('aria-expanded','true');
+ dossierKicker.textContent=`${session.c==='toa'?'Season 1':CAMPS[session.c].name} · ${session.ep}`;
+ dossierTitle.textContent=detail.title||session.title;
+ dossierScrim.style.setProperty('--episode-color',CAMPS[session.c].color);
+ dossierContent.innerHTML=episodeDetailBody(session);
+ dossierPanel.scrollTop=0;
+ dossierScrim.hidden=false;
+ document.body.style.overflow='hidden';
+ requestAnimationFrame(()=>{
+  if(activeDossierToggle!==toggle)return;
+  dossierScrim.classList.add('is-open');
+  dossierClose.focus({preventScroll:true});
+ });
+}
+function hideEpisodeDossier(restoreFocus=true){
+ const toggle=activeDossierToggle;
+ if(!toggle)return;
+ activeDossierToggle=null;
+ toggle.setAttribute('aria-expanded','false');
+ dossierScrim.classList.remove('is-open');
+ document.body.style.overflow='';
+ dossierCloseTimer=window.setTimeout(()=>{
+  dossierScrim.hidden=true;
+  dossierContent.replaceChildren();
+  if(restoreFocus)toggle.focus({preventScroll:true});
+ },reduceMotion.matches?0:220);
+}
 function bindEpisodeDossiers(root){
- if(!root)return;
- const setOpen=(card,open)=>{const toggle=card.querySelector('[data-episode-toggle]'),detail=card.querySelector('.ep-detail'),label=card.querySelector('.ep-more');card.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));detail.hidden=!open;label.textContent=open?'Close episode dossier ↑':'Open episode dossier ↓'};
- root.addEventListener('click',e=>{const toggle=e.target.closest('[data-episode-toggle]'),close=e.target.closest('[data-episode-close]');if(toggle){const card=toggle.closest('.ep-selectable'),open=!card.classList.contains('is-open');root.querySelectorAll('.ep-selectable.is-open').forEach(other=>setOpen(other,false));setOpen(card,open);if(open)requestAnimationFrame(()=>card.scrollIntoView({behavior:reduceMotion.matches?'auto':'smooth',block:'nearest'}));return}if(close){const card=close.closest('.ep-selectable');setOpen(card,false);card.querySelector('[data-episode-toggle]').focus()}});
-}
-const toaDossierScrim=document.getElementById('toaDossierScrim'),toaDossierPanel=document.getElementById('toaDossierPanel'),toaDossierContent=document.getElementById('toaDossierContent'),toaDossierClose=document.getElementById('toaDossierClose'),toaDossierKicker=document.getElementById('toaDossierKicker'),toaDossierTitle=document.getElementById('toaDossierTitle');
-let lastToaDossierFocus=null,activeToaDossierToggle=null;
-function showToaDossier(s,toggle){
- lastToaDossierFocus=document.activeElement;activeToaDossierToggle=toggle;toggle.setAttribute('aria-expanded','true');
- const detail=episodeDetails(s);toaDossierKicker.textContent=`Season 1 · ${s.ep}`;toaDossierTitle.textContent=detail?.title||s.title;
- toaDossierContent.innerHTML=episodeDetailBody(s,{compactHeader:true,closeAttr:'data-toa-dossier-close',closeLabel:'Close episode dossier'});toaDossierPanel.scrollTop=0;toaDossierScrim.hidden=false;document.body.style.overflow='hidden';
- requestAnimationFrame(()=>{toaDossierScrim.classList.add('is-open');toaDossierClose.focus()});
-}
-function hideToaDossier(restoreFocus=true){
- toaDossierScrim.classList.remove('is-open');activeToaDossierToggle?.setAttribute('aria-expanded','false');document.body.style.overflow='';
- window.setTimeout(()=>{toaDossierScrim.hidden=true;toaDossierContent.innerHTML='';if(restoreFocus)lastToaDossierFocus?.focus();activeToaDossierToggle=null},reduceMotion.matches?0:220);
-}
-function bindToaDossierDrawer(root){
- if(!root)return;
- root.addEventListener('click',e=>{const toggle=e.target.closest('[data-toa-dossier]');if(!toggle)return;const s=played.find(item=>item.c==='toa'&&item.ep===toggle.dataset.toaDossier);if(s)showToaDossier(s,toggle)});
- toaDossierClose.addEventListener('click',()=>hideToaDossier());toaDossierContent.addEventListener('click',e=>{if(e.target.closest('[data-toa-dossier-close]'))hideToaDossier()});toaDossierScrim.addEventListener('click',e=>{if(e.target===toaDossierScrim)hideToaDossier()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!toaDossierScrim.hidden)hideToaDossier()});
+ root.addEventListener('click',event=>{
+  const toggle=event.target.closest('[data-dossier-campaign]');
+  if(!toggle)return;
+  const session=played.find(item=>item.c===toggle.dataset.dossierCampaign&&item.ep===toggle.dataset.dossierEpisode);
+  if(session)showEpisodeDossier(session,toggle);
+ });
+ dossierClose.addEventListener('click',()=>hideEpisodeDossier());
+ dossierContent.addEventListener('click',event=>{if(event.target.closest('[data-episode-close]'))hideEpisodeDossier()});
+ dossierScrim.addEventListener('click',event=>{if(event.target===dossierScrim)hideEpisodeDossier()});
+ document.addEventListener('keydown',event=>{
+  if(!activeDossierToggle)return;
+  if(event.key==='Escape'){hideEpisodeDossier();return;}
+  if(event.key!=='Tab')return;
+  const focusable=dossierPanel.querySelectorAll('button, a[href]');
+  const boundary=event.shiftKey?focusable[0]:focusable[focusable.length-1];
+  if(document.activeElement!==boundary&&dossierPanel.contains(document.activeElement))return;
+  event.preventDefault();
+  (event.shiftKey?focusable[focusable.length-1]:focusable[0]).focus();
+ });
 }
 /* ---------- chapter: campaigns & D&D stats ---------- */
 function campaigns(){
@@ -2661,10 +2689,9 @@ function prepareMotion(root){
 /* ---------- routing ---------- */
 const CH=[['table','The Table',campaigns,'D&D'],['sessions','Sessions',sessions,'D&D'],...['shatterbane','theseus','toa','cos'].map(k=>[k,CAMPS[k].name,()=>campaign(k),'Campaigns']),...P.map(p=>[PID[p],p,()=>person(p),'Players']),['chat','The Group Chat',party,'Between Sessions'],['hall','Hall of Fame',hall,'Between Sessions']];
 const main=document.getElementById('main');
-main.innerHTML=CH.map(([id,,fn])=>`<section class="chapter" id="ch-${id}" aria-label="${id}">${fn()}</section>`).join('')+`<footer class="colophon"><p><b>How this was made:</b> Drawn from the group’s session records, campaign notes, calendars and chat archive.</p><p class="version">Version 1.7.5 · Last updated December 7, 2026</p></footer>`;
+main.innerHTML=CH.map(([id,,fn])=>`<section class="chapter" id="ch-${id}" aria-label="${id}">${fn()}</section>`).join('')+`<footer class="colophon"><p><b>How this was made:</b> Drawn from the group’s session records, campaign notes, calendars and chat&nbsp;archive.</p><p class="version">Version 1.7.6 · Last updated December 7, 2026</p></footer>`;
 bindSessions(document.getElementById('ch-sessions'));
-bindEpisodeDossiers(document.getElementById('ch-theseus'));
-bindToaDossierDrawer(document.getElementById('ch-toa'));
+bindEpisodeDossiers(main);
 const tabs=document.getElementById('tabs'),sel=document.getElementById('tabsel');
 tabs.innerHTML=[...new Set(CH.map(c=>c[3]))].map(g=>`<span class="tg"><span class="tabgrp">${g}</span>${CH.filter(c=>c[3]===g).map(([id,l])=>`<a class="tab" href="#${id}" data-id="${id}">${l}</a>`).join('')}</span>`).join('');
 sel.innerHTML=[...new Set(CH.map(c=>c[3]))].map(g=>`<optgroup label="${g}">${CH.filter(c=>c[3]===g).map(([id,l])=>`<option value="${id}">${l}</option>`).join('')}</optgroup>`).join('');
@@ -2768,7 +2795,7 @@ async function renderNotes(){
  draftList.innerHTML=notes.map(note=>`<article class="draft-note" data-note-id="${esc(note.id)}"><div class="draft-meta"><span>${esc(note.kind)}</span><span>·</span><span>${esc(sectionLabel(note.section))}</span>${note.name?`<span>·</span><span>${esc(note.name)}</span>`:''}${note.images?.length?`<span>·</span><span class="draft-image-count">${note.images.length} image${note.images.length===1?'':'s'}</span>`:''}</div><p>${esc(note.text)}</p>${note.images?.length?'<div class="draft-images" aria-label="Attached images"></div>':''}<div class="draft-actions"><button class="note-action" type="button" data-note-action="share">Share note</button><button class="note-action danger" type="button" data-note-action="delete">Delete</button></div></article>`).join('');
  await Promise.all(notes.filter(note=>note.images?.length).map(async note=>{let records=[];try{records=await readNoteImages(note.images)}catch{return}if(version!==notesRenderVersion)return;const card=Array.from(draftList.querySelectorAll('.draft-note')).find(item=>item.dataset.noteId===note.id),gallery=card?.querySelector('.draft-images');if(!gallery)return;records.forEach(record=>{const url=URL.createObjectURL(record.blob);draftImageUrls.push(url);const figure=document.createElement('figure'),image=document.createElement('img'),caption=document.createElement('figcaption');image.src=url;image.alt=record.name;caption.textContent=record.name;figure.append(image,caption);gallery.append(figure)})}));
 }
-function showScribe(){if(!toaDossierScrim.hidden)hideToaDossier(false);lastScribeFocus=document.activeElement;scribeSection.value=normalizedSection();scribeScrim.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>{scribeScrim.classList.add('is-open');scribePanel.querySelector('input,select,textarea,button')?.focus()})}
+function showScribe(){hideEpisodeDossier(false);lastScribeFocus=document.activeElement;scribeSection.value=normalizedSection();scribeScrim.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>{scribeScrim.classList.add('is-open');scribePanel.querySelector('input,select,textarea,button')?.focus()})}
 function hideScribe(){scribeScrim.classList.remove('is-open');document.body.style.overflow='';window.setTimeout(()=>{scribeScrim.hidden=true;lastScribeFocus?.focus()},reduceMotion.matches?0:220)}
 scribeOpen.addEventListener('click',showScribe);scribeClose.addEventListener('click',hideScribe);scribeScrim.addEventListener('click',e=>{if(e.target===scribeScrim)hideScribe()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!scribeScrim.hidden)hideScribe()});
