@@ -1292,8 +1292,8 @@ const SESS={
    "dm": "Matt G",
    "title": "The Null Signal",
    "rest": "",
-   "n": "The crew's first taste of sci-fi horror: a strange distress signal turns out to be an interdimensional horror called the Null Siren. Matt G wrote it the afternoon of the game.",
-   "src": "Jason; texts",
+   "n": "An eleven-year-old bounty leads the Theseus to a research ship where the distress call is still repeating and the clocks no longer agree.",
+   "src": "Session recording",
    "ep": "Episode 4",
    "undated": ""
   },
@@ -2279,6 +2279,40 @@ const THESEUS_EPISODE_DETAILS={
     `Did they win?`
    ],image:{src:`assets/theseus/episode-3-dead-jimboy.png`,alt:`Jimboy in an orange flight suit with a fungal companion growing from his cheek`,caption:`Jimboy has acquired a disturbing new companion.`,width:1254,height:1254,kind:`portrait`}}
   ]
+ },
+ 'Episode 4':{
+  dek:`A distress call promises a salvage payday. Aboard the Astral Rook, a voice in the ship’s logs warns the crew never to answer an echo.`,
+  beats:[
+   {title:`An Eleven-Year-Old Bounty`,paragraphs:[
+    `Cruising the Ordos Drift, the Theseus picks up a looping distress call from the Astral Rook, a missing research ship. Cobalt finds the same binary buried in each repeat, and the timestamps arrive out of order. The coordinates put the ship barely an hour away.`,
+    `The owner, Gallo Endeavors, posted a bounty of hundreds of thousands of credits for the return of the ship, its crew, and its undisclosed cargo. The listing has been open for eleven years. Now the Rook is close enough to scan, and something aboard still registers as alive.`
+   ]},
+   {title:`Boarding the Astral Rook`,paragraphs:[
+    `The boarding party starts outside the hull. After a rough attempt at the outer hatch, Voidman brings the Theseus alongside and mates the airlocks so the crew can cross. Jimboy stays in contact over the radio.`,
+    `Inside, gravity and oxygen are barely holding. Emergency lighting shows the way to the bridge, crew quarters, medbay, and engineering. A flickering maintenance bot is still on duty.`
+   ],image:{src:`assets/theseus/episode-4-astral-rook-deck-plan.jpg`,alt:`Circular deck plan of the Astral Rook showing the medbay, engineering bay, bridge, and living quarters`,caption:`The Astral Rook deck plan shared during boarding.`,width:920,height:920,fullSize:true}},
+   {title:`Do Not Answer the Echo`,paragraphs:[
+    `S.T.E.V.E. plugs into the maintenance bot and recovers the ship’s logs. Dr. Enna Farrow records a dimensional breach test that succeeded on paper. A signal took three-tenths of a second to cross a closed loop, and Farrow lost twelve minutes. Captain Nyle Breen reports a crew member speaking in two voices and patients dreaming that they had died.`,
+    `A voice-only entry says Lt. Jaris Mekk volunteered to help seal the breach. Something is still present in reflections and in the gaps between seconds. “Do not answer the echo. Do not repeat yourself.” Mekk’s last entry describes seeing himself in the past, present, and future. The ship puts itself into quarantine as containment drops below five percent.`
+   ],image:{src:`assets/theseus/episode-4-astral-rook-logs.jpg`,alt:`Six recovered Astral Rook log entries documenting the breach test, the crew’s symptoms, and the quarantine`,caption:`The records S.T.E.V.E. recovers from the maintenance bot.`,width:560,height:728}},
+   {title:`The Last Life Sign`,paragraphs:[
+    `The bridge door opens as the crew begins hearing voices. Mekk is in the captain’s chair, flickering in and out of sight. Voidman and Cobalt hear their own voices at different ages, while S.T.E.V.E. can still focus on the man in front of them. Mekk manages to say, “Stop the core breach,” before his scream drives the crew back into the corridor.`,
+    `S.T.E.V.E. grapples with Mekk and tears out his voice box, taking his head with it. The last human life sign goes dark. The voices in Voidman and Cobalt’s heads get louder, and S.T.E.V.E.’s sensors still pick up an unidentified presence.`
+   ],image:{src:`assets/theseus/episode-4-jaris-mekk.jpg`,alt:`Lt. Jaris Mekk in a temporal stabilizer rig aboard the Astral Rook`,caption:`Lt. Jaris Mekk, the Astral Rook’s security chief.`,width:424,height:634,kind:`portrait`}},
+   {title:`Power to Containment`,paragraphs:[
+    `Jimboy radios that energy is building on the Rook and the connecting hatch has stopped responding. The crew pushes through the medbay toward engineering, where a window gives them a view of the rift. The voices make it harder for Cobalt and Voidman to concentrate.`,
+    `On Jimboy’s advice, Cobalt uses S.T.E.V.E. to connect to the ship’s systems and directs power from the AI core to containment. The reboot begins, the lights go out for a moment, and the engineering door flies into the medbay. The window shatters in S.T.E.V.E.’s face.`
+   ],image:{src:`assets/theseus/episode-4-astral-rook-sketch.jpg`,alt:`Hand-drawn layout showing the medbay beside engineering across the corridor from the bridge and living quarters`,caption:`The table sketch shows the route from the medbay to engineering.`,width:772,height:784,kind:`portrait`}},
+   {title:`The Null Siren`,paragraphs:[
+    `The thing that came through the experiment finally shows itself. The Null Siren pursues the crew into the medbay, its screams echoing over the voices already in their heads. They throw what they can at it while the containment readout climbs.`,
+    `Voidman grabs a defibrillator. When he can see the eye-shaped rift behind the Siren, he presses one paddle against the creature and the other into the opening. Cobalt throws a lead apron to protect him and accidentally knocks him flat. The discharge drives the Siren through the rift, the readout jumps to full power, and the opening seals.`,
+    `Voidman comes around just long enough to ask whether anyone else smells oranges.`
+   ],image:{src:`assets/theseus/episode-4-null-siren.jpg`,alt:`The Null Siren, a dark figure with spreading tendrils and a single bright light where its face should be`,caption:`The Null Siren reveals itself as the Astral Rook powers back up.`,width:474,height:634,kind:`portrait`,before:true}},
+   {title:`Cash on Delivery`,paragraphs:[
+    `The Astral Rook can fly and the cargo appears intact. A final scan finds no survivors. The crew returns the ship to Gallo Endeavors, which is close to ruin and can pay only about a tenth of the original bounty. The crew takes the cash.`,
+    `Months later, it comes out that Gallo was testing forbidden interdimensional hardware. Authorities confiscate the equipment and those responsible go to jail.`
+   ]}
+  ]
  }
 };
 const TOA_EPISODE_DETAILS={
@@ -2689,7 +2723,7 @@ function prepareMotion(root){
 /* ---------- routing ---------- */
 const CH=[['table','The Table',campaigns,'D&D'],['sessions','Sessions',sessions,'D&D'],...['shatterbane','theseus','toa','cos'].map(k=>[k,CAMPS[k].name,()=>campaign(k),'Campaigns']),...P.map(p=>[PID[p],p,()=>person(p),'Players']),['chat','The Group Chat',party,'Between Sessions'],['hall','Hall of Fame',hall,'Between Sessions']];
 const main=document.getElementById('main');
-main.innerHTML=CH.map(([id,,fn])=>`<section class="chapter" id="ch-${id}" aria-label="${id}">${fn()}</section>`).join('')+`<footer class="colophon"><p><b>How this was made:</b> Drawn from the group’s session records, campaign notes, calendars and chat&nbsp;archive.</p><p class="version">Version 1.7.6 · Last updated December 7, 2026</p></footer>`;
+main.innerHTML=CH.map(([id,,fn])=>`<section class="chapter" id="ch-${id}" aria-label="${id}">${fn()}</section>`).join('')+`<footer class="colophon"><p><b>How this was made:</b> Drawn from the group’s session records, campaign notes, calendars and chat&nbsp;archive.</p><p class="version">Version 1.7.7 · Last updated December 7, 2026</p></footer>`;
 bindSessions(document.getElementById('ch-sessions'));
 bindEpisodeDossiers(main);
 const tabs=document.getElementById('tabs'),sel=document.getElementById('tabsel');
