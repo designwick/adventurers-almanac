@@ -225,6 +225,8 @@ details summary{cursor:pointer;font-family:var(--f-sc);letter-spacing:.05em;colo
 .ep-body p{margin:0}
 .theseus-strip{align-items:start}.ep-selectable{transition:border-color .18s ease,box-shadow .18s ease}.ep-selectable.is-open{grid-column:1/-1;border-color:var(--episode-color,var(--c-theseus));box-shadow:0 12px 28px rgba(42,31,23,.13)}
 .ep-select{appearance:none;display:block;width:100%;border:0;padding:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}.ep-select:focus-visible{outline:3px solid rgba(42,120,214,.38);outline-offset:-3px}.ep-select:hover .ep-summary{background:#f8f1df}
+.ep-thumbnail{display:block;width:100%;height:136px;object-fit:cover;object-position:50% 35%}
+.ep-selectable.is-open .ep-thumbnail{display:none}
 .ep-head{display:flex;min-height:86px;flex-direction:column;padding:9px 12px 10px;background:var(--episode-color,var(--c-theseus));color:#fff;text-align:left}.ep-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px}.ep-number,.ep-date{font:12px var(--f-sc);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}.ep-title{display:block;font:600 17px/1.16 var(--f-display);letter-spacing:.015em;text-align:left;white-space:normal}.ep-summary{display:block;padding:12px 14px 11px;transition:background .18s ease}.ep-summary-copy{display:block;line-height:1.42}.ep-more{display:block;margin-top:9px;font:700 11px var(--f-sc);letter-spacing:.08em;text-transform:uppercase;color:var(--episode-color,var(--c-theseus))}
 .toa-strip{align-items:stretch}.toa-drawer-card{height:310px}.toa-drawer-card .ep-select{display:flex;height:100%;flex-direction:column}.toa-drawer-card .ep-summary{display:flex;min-height:0;flex:1;flex-direction:column}.toa-drawer-card .ep-more{margin-top:auto;padding-top:10px}
 .ep-detail[hidden]{display:none}.ep-detail{border-top:2px solid var(--gold);padding:26px clamp(16px,4vw,38px) 32px;background:#fffdf7;animation:chapter-enter .28s ease}.episode-detail-inner{max-width:78ch;margin:0 auto}.episode-detail-inner>h3{margin:2px 0 8px;color:var(--crimson);font-size:clamp(25px,4vw,34px)}.episode-dek{margin:0 0 24px;font-size:19px;line-height:1.48;color:var(--ink-2)}.episode-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0;font:14px var(--f-ui);color:var(--ink-2)}.episode-facts b{color:var(--ink)}.episode-beat{margin-top:28px}.episode-beat h4{margin:0 0 8px;font:600 23px/1.2 var(--f-display);color:var(--crimson)}.episode-beat p{margin:0 0 12px;line-height:1.58}.episode-art{margin:18px 0 24px;border:1px solid var(--rule);background:var(--block);box-shadow:0 8px 20px rgba(42,31,23,.12)}.episode-art img{display:block;width:100%;height:auto}.episode-art.portrait{max-width:440px;margin-left:auto;margin-right:auto}.episode-art figcaption{padding:7px 10px;font:12px var(--f-ui);color:var(--ink-3);text-align:center}.episode-close{display:block;margin:30px auto 0;border:1px solid var(--episode-color,var(--c-theseus));border-radius:2px;background:transparent;color:var(--episode-color,var(--c-theseus));padding:8px 14px;font:700 12px var(--f-sc);letter-spacing:.07em;text-transform:uppercase;cursor:pointer}.episode-close:hover{background:var(--episode-color,var(--c-theseus));color:#fff}.episode-close:focus-visible{outline:3px solid rgba(42,120,214,.35);outline-offset:2px}
@@ -1028,8 +1030,8 @@ const SESS={
    "dm": "Alex",
    "title": "Prison Break",
    "rest": "",
-   "n": "Alex introduces the gang to Savage Worlds. Cobalt hacks the prison, letting the rest of the crew break out and escape.",
-   "src": "Jason; texts (Voidman and Jimboy already exist by Dec 24, 2024)",
+   "n": "Cobalt opens the crew's cell remotely. S.T.E.V.E. takes out a guard, Jimboy accidentally starts a prison riot, and the crew races for the shuttle bay.",
+   "src": "Session recording",
    "ep": "Episode 1",
    "undated": "Unknown"
   },
@@ -2083,6 +2085,40 @@ function person(p){
 const recap=s=>{const r=s.rest||'';const body=s.title+(r?(/^[:,;.]/.test(r)?'':' ')+r:'');const end=/[.!?)"”]$/.test(body)?'':'.';return `<b>${esc(s.title)}</b>${r?(/^[:,;.]/.test(r)?'':' ')+esc(r):''}${s.n?end+' '+esc(s.n):''}`};
 const epCard=s=>`<article class="ep"><div class="ep-top" style="background:${CAMPS[s.c].color}"><span>${esc(s.ep||'')}</span><span>${s.undated?'Undated':fdate(s.d)}</span></div><div class="ep-body"><p>${recap(s)}</p></div></article>`;
 const THESEUS_EPISODE_DETAILS={
+ 'Episode 1':{
+  dek:`Four crew members wake in yellow prison jumpsuits. Their hacker has a way out, if they can stop shocking themselves long enough to take it.`,
+  thumbnail:`assets/theseus/episode-1-steve.jpg`,
+  beats:[
+   {title:`Wakey, Wakey`,paragraphs:[
+    `Voidman, Shifty, Jimboy, and S.T.E.V.E. wake up in the same prison cell, stripped of their gear and dressed in yellow jumpsuits. Cora Vance, better known to the crew as Cobalt, comes over the intercom with an impatient wake-up call.`,
+    `The prison has fitted S.T.E.V.E. with a restraint that keeps his buzz saw from deploying. Jimboy gets a shock trying to peer through the cell's force field. When he asks S.T.E.V.E. to test it, the robot obliges by pressing Jimboy's hand into it. Cobalt tells them to stop shocking themselves, drops the field remotely, and urges them to move before the prison notices.`
+   ]},
+   {title:`A Borrowed Uniform`,paragraphs:[
+    `S.T.E.V.E. and Shifty hurry into the corridor and spot a guard with his back turned. S.T.E.V.E. charges headfirst and impales him on his antennae. Cobalt had hoped they would knock the man out.`,
+    `Voidman takes the dead guard's blue uniform shirt and pistol. Jimboy straps on the guard's wrist computer. Cobalt warns them that two hovering sentry drones are around the corner and suggests giving someone other than the murderbot a turn at the front.`
+   ],image:{src:`assets/theseus/episode-1-steve.jpg`,alt:`S.T.E.V.E., a retro industrial robot with antennae and a yellow nameplate`,caption:`S.T.E.V.E.’s portrait, shown during the session.`,width:660,height:660,kind:`portrait`}},
+   {title:`Robot Diplomacy`,paragraphs:[
+    `S.T.E.V.E. walks straight up to the sentries and says hello. Both drones open fire and miss. He bats one out of the air with the arm that still has the restraint on it. Voidman's shots bounce off the other drone, which fires back and briefly leaves him reeling.`,
+    `While the others draw its fire, Jimboy uses the wrist computer to shut the remaining drone down. He salvages two laser pistols and hands one to Shifty. S.T.E.V.E. improves Voidman's borrowed shirt by drawing a smile beneath its puncture holes, using the guard's blood.`
+   ]},
+   {title:`Every Door Opens`,paragraphs:[
+    `Shifty rounds a corner and nearly walks into a room with three guards. Cobalt has looped their security feed, and Jimboy pulls Shifty back before the guards look up. The crew's gear is in the armory just beyond them.`,
+    `Jimboy tries to take control of the doors at the same time as Cobalt. Their commands collide, opening every cell on the block and setting off the alarms. Shifty points the newly freed prisoners toward the guardroom. The guards scramble for riot gear as the crowd surges in, and S.T.E.V.E. harmonizes with the siren.`
+   ]},
+   {title:`The Armory`,paragraphs:[
+    `Shifty slips in behind a large inmate, grabs a keycard off a table, and opens the armory. He recovers his gear and follows the signs toward the shuttle bay. Behind him, S.T.E.V.E. tears out a pipe and fills the guardroom with steam.`,
+    `Voidman's gunfire and bloodstained guard shirt turn the crowd against him. He jumps onto S.T.E.V.E.'s back and shoots out the lights while the robot uses the pipe to push the inmates back through the doorway. Voidman hits the lock button, sealing the guardroom so the rest of the crew can retrieve their gear and follow Shifty.`
+   ]},
+   {title:`The Warden`,paragraphs:[
+    `Shifty reaches the shuttle bay first and starts looking for a ship big enough for everyone. Warden Neera Sorn advances in power armor with an energy shield and a blaster. Shifty claims he's a guard whose clothes were stolen in the riot. She opens fire, driving him behind a crate.`,
+    `With Sorn closing in, Shifty shoots a fuel barrel to create a diversion. The blast goes off behind her and throws her straight onto him. The rest of the crew arrives just in time to see his plan backfire.`
+   ]},
+   {title:`An Unexpected Figurehead`,paragraphs:[
+    `Voidman drops off S.T.E.V.E.'s back, races into a shuttle, and gets it moving. As Sorn turns toward the engines, S.T.E.V.E. drives the pipe into her armor and bends it to hold her in place. Voidman rams her into the wall with the shuttle.`,
+    `The crew flies out with the warden still pinned to the nose. Once clear of the prison's interference, they pick up their ship's signal and rendezvous with it.`
+   ]}
+  ]
+ },
  'Episode 2':{
   dek:`A black sphere, a six-car maglev and a crew spectacularly incapable of subtlety.`,
   beats:[
@@ -2394,7 +2430,18 @@ function episodeDetailBody(s,options={}){const detail=episodeDetails(s),date=s.u
 }
 function episodeDetail(s){return `<div class="ep-detail" id="${episodeId(s)}" hidden>${episodeDetailBody(s)}</div>`}
 function episodeHeader(s){return `<span class="ep-head"><span class="ep-meta"><span class="ep-number">${esc(s.ep)}</span><span class="ep-date">${esc(s.undated||fdate(s.d))}</span></span><span class="ep-title">${esc(s.title)}</span></span>`}
-function episodeDossierCard(s){const summary=s.n||s.rest||'';if(s.c==='toa')return `<article class="ep toa-drawer-card" data-episode="${esc(s.ep)}" style="--episode-color:${CAMPS[s.c].color}"><button class="ep-select" type="button" data-toa-dossier="${esc(s.ep)}" aria-haspopup="dialog" aria-expanded="false" aria-controls="toaDossierPanel">${episodeHeader(s)}<span class="ep-summary"><span class="ep-summary-copy">${esc(summary)}</span><span class="ep-more">Open episode dossier ←</span></span></button></article>`;return `<article class="ep ep-selectable" data-episode="${esc(s.ep)}" style="--episode-color:${CAMPS[s.c].color}"><button class="ep-select" type="button" data-episode-toggle aria-expanded="false" aria-controls="${episodeId(s)}">${episodeHeader(s)}<span class="ep-summary"><span class="ep-summary-copy">${esc(summary)}</span><span class="ep-more">Open episode dossier ↓</span></span></button>${episodeDetail(s)}</article>`}
+function episodeDossierCard(s){
+ const summary=s.n||s.rest||'';
+ if(s.c==='toa')return `<article class="ep toa-drawer-card" data-episode="${esc(s.ep)}" style="--episode-color:${CAMPS[s.c].color}"><button class="ep-select" type="button" data-toa-dossier="${esc(s.ep)}" aria-haspopup="dialog" aria-expanded="false" aria-controls="toaDossierPanel">${episodeHeader(s)}<span class="ep-summary"><span class="ep-summary-copy">${esc(summary)}</span><span class="ep-more">Open episode dossier ←</span></span></button></article>`;
+ const thumbnail=episodeDetails(s)?.thumbnail;
+ return `<article class="ep ep-selectable" data-episode="${esc(s.ep)}" style="--episode-color:${CAMPS[s.c].color}">
+  <button class="ep-select" type="button" data-episode-toggle aria-expanded="false" aria-controls="${episodeId(s)}">
+   ${episodeHeader(s)}
+   ${thumbnail?`<img class="ep-thumbnail" src="${esc(thumbnail)}" alt="" loading="lazy" decoding="async">`:''}
+   <span class="ep-summary"><span class="ep-summary-copy">${esc(summary)}</span><span class="ep-more">Open episode dossier ↓</span></span>
+  </button>${episodeDetail(s)}
+ </article>`;
+}
 function theseusEpisodeStaticCard(s){const summary=s.n||s.rest||'';return `<article class="ep ep-static" style="--episode-color:${CAMPS[s.c].color}">${episodeHeader(s)}<div class="ep-summary"><span class="ep-summary-copy">${esc(summary)}</span></div></article>`}
 /* ---------- chapter: sessions ---------- */
 const tripSess=t=>SESS.sessions.filter(s=>s.s==='yes'&&s.d>=t.start&&s.d<=t.end);
@@ -2614,7 +2661,7 @@ function prepareMotion(root){
 /* ---------- routing ---------- */
 const CH=[['table','The Table',campaigns,'D&D'],['sessions','Sessions',sessions,'D&D'],...['shatterbane','theseus','toa','cos'].map(k=>[k,CAMPS[k].name,()=>campaign(k),'Campaigns']),...P.map(p=>[PID[p],p,()=>person(p),'Players']),['chat','The Group Chat',party,'Between Sessions'],['hall','Hall of Fame',hall,'Between Sessions']];
 const main=document.getElementById('main');
-main.innerHTML=CH.map(([id,,fn])=>`<section class="chapter" id="ch-${id}" aria-label="${id}">${fn()}</section>`).join('')+`<footer class="colophon"><p><b>How this was made:</b> Drawn from the group’s session records, campaign notes, calendars and chat archive.</p><p class="version">Version 1.7.4 · Last updated December 7, 2026</p></footer>`;
+main.innerHTML=CH.map(([id,,fn])=>`<section class="chapter" id="ch-${id}" aria-label="${id}">${fn()}</section>`).join('')+`<footer class="colophon"><p><b>How this was made:</b> Drawn from the group’s session records, campaign notes, calendars and chat archive.</p><p class="version">Version 1.7.5 · Last updated December 7, 2026</p></footer>`;
 bindSessions(document.getElementById('ch-sessions'));
 bindEpisodeDossiers(document.getElementById('ch-theseus'));
 bindToaDossierDrawer(document.getElementById('ch-toa'));
