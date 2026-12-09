@@ -2343,7 +2343,7 @@ const THESEUS_EPISODE_DETAILS={
     {src:`assets/theseus/episode-5-neon-chase.jpg`,alt:`A hooded motorcyclist races through a neon-lit Port Lirium street`,caption:`The chase spills into the city.`,width:1456,height:971,kind:`contain`}
    ]},
    {title:`The Warden’s Sister`,paragraphs:[
-    `The assassin rides into a parking garage. The crew follows, the doors lock behind them, and they find a lair full of evidence meant to pin Rick’s murder on them. The assassin reveals herself as Neela Sorn, sister of the warden who died during the crew’s prison escape. The crew can hear her, but they can’t tell where she’s hiding.`,
+    `The assassin rides into a parking garage. The crew follows, the doors lock behind them, and they find a lair full of evidence meant to pin Rick’s murder on them. Over the speakers, the assassin introduces herself as Neela Sorn and accuses the crew of murdering her sister, Warden Neera Sorn. She plays security footage from their prison escape to prove it. She’s been stalking them ever since. Neela was Animus all along: she hired them to find Rick so she could kill him and pin it on them. The crew can hear her but still can’t tell where she’s hiding.`,
     `Killing Rick lets Neela frame the crew and settle a grudge at the same time. He keeps getting her order wrong. “I always tell him two scoops. Two scoops! And he never gets it right.”`
    ],image:{src:`assets/theseus/episode-5-lair.jpg`,alt:`A blue-lit garage with surveillance monitors and a board connecting photographs of the crew`,caption:`Inside Neela’s lair.`,width:1456,height:971,before:true},images:[
     {src:`assets/theseus/episode-5-hangar-cam-1.jpg`,alt:`Security camera footage of S.T.E.V.E. and three prisoners in a hangar`,caption:`The crew’s prison escape.`,width:1456,height:966},
@@ -2764,7 +2764,7 @@ function prepareMotion(root){
 /* ---------- routing ---------- */
 const CH=[['table','The Table',campaigns,'D&D'],['sessions','Sessions',sessions,'D&D'],...['shatterbane','theseus','toa','cos'].map(k=>[k,CAMPS[k].name,()=>campaign(k),'Campaigns']),...P.map(p=>[PID[p],p,()=>person(p),'Players']),['chat','The Group Chat',party,'Between Sessions'],['hall','Hall of Fame',hall,'Between Sessions']];
 const main=document.getElementById('main');
-main.innerHTML=CH.map(([id,,fn])=>`<section class="chapter" id="ch-${id}" aria-label="${id}">${fn()}</section>`).join('')+`<footer class="colophon"><p><b>How this was made:</b> Drawn from the group’s session records, campaign notes, calendars and chat&nbsp;archive.</p><p class="version">Version 1.7.11 · Last updated December 8, 2026</p></footer>`;
+main.innerHTML=CH.map(([id,,fn])=>`<section class="chapter" id="ch-${id}" aria-label="${id}">${fn()}</section>`).join('')+`<footer class="colophon"><p><b>How this was made:</b> Drawn from the group’s session records, campaign notes, calendars and chat&nbsp;archive.</p><p class="version">Version 1.7.12 · Last updated December 8, 2026</p></footer>`;
 bindSessions(document.getElementById('ch-sessions'));
 bindEpisodeDossiers(main);
 const tabs=document.getElementById('tabs'),sel=document.getElementById('tabsel');
