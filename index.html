@@ -224,7 +224,11 @@ details summary{cursor:pointer;font-family:var(--f-sc);letter-spacing:.05em;colo
 .ep-top{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;font-family:var(--f-sc);font-size:13px;letter-spacing:.05em;color:#fff}
 .ep-body{padding:10px 12px;font-size:16px;line-height:1.4}
 .ep-body p{margin:0}
-.theseus-strip{align-items:start}
+.theseus-strip{grid-auto-rows:1fr;align-items:stretch}
+.theseus-strip .ep-select{display:flex;flex:1;flex-direction:column}
+.theseus-strip .ep-head{flex:none;width:100%}
+.theseus-strip .ep-summary{display:flex;flex:1;width:100%;flex-direction:column}
+.theseus-strip .ep-more{margin-top:auto;padding-top:9px}
 .ep-select{appearance:none;display:block;width:100%;border:0;padding:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}.ep-select:focus-visible{outline:3px solid rgba(42,120,214,.38);outline-offset:-3px}.ep-select:hover .ep-summary{background:#f8f1df}
 .ep-head{display:flex;min-height:86px;flex-direction:column;padding:9px 12px 10px;background:var(--episode-color,var(--c-theseus));color:#fff;text-align:left}.ep-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px}.ep-number,.ep-date{font:12px var(--f-sc);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}.ep-title{display:block;font:600 17px/1.16 var(--f-display);letter-spacing:.015em;text-align:left;white-space:normal}.ep-summary{display:block;padding:12px 14px 11px;transition:background .18s ease}.ep-summary-copy{display:block;line-height:1.42}.ep-more{display:block;margin-top:9px;font:700 11px var(--f-sc);letter-spacing:.08em;text-transform:uppercase;color:var(--episode-color,var(--c-theseus))}
 .toa-strip{align-items:stretch}.toa-drawer-card{height:310px}.toa-drawer-card .ep-select{display:flex;height:100%;flex-direction:column}.toa-drawer-card .ep-summary{display:flex;min-height:0;flex:1;flex-direction:column}.toa-drawer-card .ep-more{margin-top:auto;padding-top:10px}
@@ -1567,7 +1571,7 @@ const SESS={
    "dm": "Jason",
    "title": "The Oneiro Incident",
    "rest": "",
-   "n": "A bitter divorcee hires the crew to get back at her ex-husband aboard a luxurious space cruise. The petty revenge scheme goes spectacularly wrong when a stolen plant triggers a catastrophic failure of the ship's gravity systems. Opening night of the Dallas trip, after Medieval Times.",
+   "n": "A revenge job aboard a luxury space cruise goes sideways when a stolen plant knocks out the ship’s gravity. It’s opening night of the Dallas trip.",
    "src": "Jason; texts",
    "ep": "Episode 7",
    "undated": ""
@@ -1679,7 +1683,7 @@ const SESS={
    "dm": "Jason",
    "title": "Some Assembly Required",
    "rest": "",
-   "n": "Desperate for a replacement part, the crew races rival scavengers into a derelict spaceship, where malfunctioning defenses and a mysterious djinn threaten everyone. The djinn turns out to be a projection of Dottie Dreamsong, the Sparkling Storytime Friend.",
+   "n": "The crew races rival scavengers into a derelict for a spare part. A djinn turns out to be a projection of Dottie Dreamsong, the Sparkling Storytime Friend.",
    "src": "Jason; texts",
    "ep": "Episode 8",
    "undated": ""
@@ -2779,7 +2783,7 @@ function prepareMotion(root){
 /* ---------- routing ---------- */
 const CH=[['table','The Table',campaigns,'D&D'],['sessions','Sessions',sessions,'D&D'],...['shatterbane','theseus','toa','cos'].map(k=>[k,CAMPS[k].name,()=>campaign(k),'Campaigns']),...P.map(p=>[PID[p],p,()=>person(p),'Players']),['chat','The Group Chat',party,'Between Sessions'],['hall','Hall of Fame',hall,'Between Sessions']];
 const main=document.getElementById('main');
-main.innerHTML=CH.map(([id,,fn])=>`<section class="chapter" id="ch-${id}" aria-label="${id}">${fn()}</section>`).join('')+`<footer class="colophon"><p><b>How this was made:</b> Drawn from the group’s session records, campaign notes, calendars and chat&nbsp;archive.</p><p class="version">Version 1.7.14 · Last updated December 12, 2026</p></footer>`;
+main.innerHTML=CH.map(([id,,fn])=>`<section class="chapter" id="ch-${id}" aria-label="${id}">${fn()}</section>`).join('')+`<footer class="colophon"><p><b>How this was made:</b> Drawn from the group’s session records, campaign notes, calendars and chat&nbsp;archive.</p><p class="version">Version 1.7.15 · Last updated December 12, 2026</p></footer>`;
 bindSessions(document.getElementById('ch-sessions'));
 bindEpisodeDossiers(main);
 const tabs=document.getElementById('tabs'),sel=document.getElementById('tabsel');
