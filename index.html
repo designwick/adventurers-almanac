@@ -1709,6 +1709,18 @@ const SESS={
    "undated": "",
    "label": "Online hangout",
    "status": "Hung out online"
+  },
+  {
+   "d": "2026-12-10",
+   "s": "yes",
+   "c": "theseus",
+   "dm": "Mark",
+   "title": "Title Pending",
+   "rest": "",
+   "n": "Mark’s first session as DM. Recap coming soon.",
+   "src": "Group note",
+   "ep": "Episode 9",
+   "undated": ""
   }
  ],
  "trips": [
@@ -2354,6 +2366,9 @@ const THESEUS_EPISODE_DETAILS={
     `Cobalt gets into Neela’s system and routes her monologue to the garage’s outside loudspeakers, the Flurm Fest main screen, and screens around the neighborhood. The police and security officers outside hear Neela give herself away. When she bursts through a doorway in a last bid to escape, Jimboy knocks her out with his wrench. The crew is cleared of Rick’s murder and celebrated as heroes.`
    ]}
   ]
+ },
+ 'Episode 9':{
+  dek:`Mark ran his first session as DM. Recap and images coming soon.`
  }
 };
 const TOA_EPISODE_DETAILS={
@@ -2764,7 +2779,7 @@ function prepareMotion(root){
 /* ---------- routing ---------- */
 const CH=[['table','The Table',campaigns,'D&D'],['sessions','Sessions',sessions,'D&D'],...['shatterbane','theseus','toa','cos'].map(k=>[k,CAMPS[k].name,()=>campaign(k),'Campaigns']),...P.map(p=>[PID[p],p,()=>person(p),'Players']),['chat','The Group Chat',party,'Between Sessions'],['hall','Hall of Fame',hall,'Between Sessions']];
 const main=document.getElementById('main');
-main.innerHTML=CH.map(([id,,fn])=>`<section class="chapter" id="ch-${id}" aria-label="${id}">${fn()}</section>`).join('')+`<footer class="colophon"><p><b>How this was made:</b> Drawn from the group’s session records, campaign notes, calendars and chat&nbsp;archive.</p><p class="version">Version 1.7.12 · Last updated December 8, 2026</p></footer>`;
+main.innerHTML=CH.map(([id,,fn])=>`<section class="chapter" id="ch-${id}" aria-label="${id}">${fn()}</section>`).join('')+`<footer class="colophon"><p><b>How this was made:</b> Drawn from the group’s session records, campaign notes, calendars and chat&nbsp;archive.</p><p class="version">Version 1.7.13 · Last updated December 12, 2026</p></footer>`;
 bindSessions(document.getElementById('ch-sessions'));
 bindEpisodeDossiers(main);
 const tabs=document.getElementById('tabs'),sel=document.getElementById('tabsel');
